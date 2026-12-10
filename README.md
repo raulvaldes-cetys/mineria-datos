@@ -1,123 +1,88 @@
-# Portafolio de Minería de Datos
+# Minería de Datos
 
-Portafolio del curso de **Minería de Datos** (CETYS Universidad). Reúne las prácticas del semestre, organizadas por parcial, y la competencia final en Kaggle, **Operación Cazadores de Bots**.
-
-El curso va de la limpieza y la sumarización de datos a la geometría de datos, los data warehouses, el modelado OLAP, las reglas de asociación y el análisis de grafos. Cada carpeta tiene los notebooks y los datos de una actividad.
-
----
+Portafolio del curso de Minería de Datos (CETYS). Prácticas por parcial y la competencia final en Kaggle.
 
 ## Índice
 
-1. [Resultados de la competencia final](#resultados-de-la-competencia-final)
-2. [Parcial 1: preparación y geometría de datos](#parcial-1-preparación-y-geometría-de-datos)
-3. [Parcial 2: modelo multidimensional, data warehouses y reglas de asociación](#parcial-2-modelo-multidimensional-data-warehouses-y-reglas-de-asociación)
-4. [Parcial 3: análisis de grafos](#parcial-3-análisis-de-grafos)
-5. [Competencias](#competencias)
-6. [Stack tecnológico](#stack-tecnológico)
-7. [Cómo reproducir los notebooks](#cómo-reproducir-los-notebooks)
+- [Competencia final](#competencia-final)
+- [Parcial 1](#parcial-1)
+- [Parcial 2](#parcial-2)
+- [Parcial 3](#parcial-3)
+- [Stack](#stack)
+- [Reproducir](#reproducir)
 
----
+## Competencia final
 
-## Resultados de la competencia final
+Operación Cazadores de Bots. Métrica Macro F1.
 
-**Operación Cazadores de Bots** es una competencia en Kaggle por etapas para detectar cuentas falsas en una red social. La métrica es el **Macro F1-Score**.
+| Etapa | Reto | CV local | Kaggle |
+|---|---|---|---|
+| 1 | Esquema estrella, cubo OLAP y modelo base | — | _por completar_ |
+| 2 | Feature engineering sobre modelo fijo | 0.9236 | _por completar_ |
+| 3 | Roles en grafo multiplex | — | _por completar_ |
 
-| Etapa | Reto | Técnica principal | CV local (Macro F1) | Kaggle (Macro F1) |
-|---|---|---|---|---|
-| 1 | Viralidad en el FYP: esquema estrella, cubo OLAP y modelo base | Normalización, agregación OLAP, regresión logística | — | _por completar_ |
-| 2 | Feature engineering sobre un modelo caja negra fijo | Encoding ordinal y one-hot, codificación cíclica, log1p, ratios, distancias a centroides KMeans | **0.9236 ± 0.0318** | _por completar_ |
-| 3 | Análisis topológico de una red multiplex | `nx.MultiDiGraph`, slicing por capa, PageRank, betweenness, grados de infraestructura | — | _por completar_ |
+Hallazgos
 
-### Hallazgos clave
+- Etapa 1. `hook_rate` (segundos vistos entre duración) fue la mejor variable.
+- Etapa 2. Ayudaron el encoding ordinal, la hora en seno y coseno, la antigüedad en días y los ratios en log.
+- Etapa 3. La IP y la tarjeta compartidas separaron los roles. 10 coordinadores, 56 bots, 14 puentes y 160 humanos.
+- Intervención. 10 cuentas y 3 IPs bloqueadas neutralizaron 80 cuentas y el 100 % de la desinformación, sin tocar VIPs.
 
-- **Etapa 1.** Separar las dimensiones de creadores y audios de la tabla de hechos y agregar por video solo el tráfico orgánico pasó los dos checkpoints del evaluador. La variable `hook_rate` (segundos vistos entre duración del video) fue la señal más útil.
-- **Etapa 2.** El modelo estaba fijo, así que todo el avance vino de las variables. Las que más ayudaron fueron el nivel de verificación como escala ordinal, la hora en forma de seno y coseno, la antigüedad de la cuenta en días y los ratios de actividad en escala logarítmica. El vector final tiene 37 variables.
-- **Etapa 3.** Los bots ya eran estadísticamente iguales a los humanos en sus atributos tabulares, así que la señal salió de la infraestructura compartida. Compartir tarjeta identificó a los **10 coordinadores**, compartir IP con más de 30 cuentas a los **56 bots de granja**, y compartir IP con entre 10 y 30 cuentas a los **14 puentes**. Los 160 usuarios restantes son humanos. El par de roomies que comparte una IP se quedó como humano.
-- **Intervención de negocio (Etapa 3).** Con el presupuesto de Legal (10 cuentas y 3 bloqueos de infraestructura) se suspendieron los 10 coordinadores y se bloquearon las 3 IPs de la granja. Esto neutralizó **80 cuentas** y el **100 %** del flujo de desinformación, con **0 VIPs** y **0 usuarios orgánicos** afectados.
+Notebooks
 
-![Red social y roles detectados](p3_competencias/competencia3/red_criminal.png)
+- [Etapa 1](competencia/competencia-kaggle.ipynb)
+- [Etapa 2](p3_competencias/competencia2/operacion-cazadores-de-bots-etapa-2-feature-eng/competencia-2.ipynb)
+- [Etapa 3](p3_competencias/competencia3/competencia-3.ipynb)
 
----
+![Red y roles](p3_competencias/competencia3/red_criminal.png)
 
-## Parcial 1: preparación y geometría de datos
+## Parcial 1
 
-| # | Notebook | Tema |
-|---|---|---|
-| 1 | [test_entorno.ipynb](parcial%201/Actividad%201/test_entorno.ipynb) | Configuración del entorno |
-| 2 | [02-DirtyWork.ipynb](parcial%201/Actividad%202/02-DirtyWork.ipynb) | Datos sucios y percentiles |
-| 3 | [03-Titanic.ipynb](parcial%201/Actividad%203/03-Titanic.ipynb) | Exploración del Titanic |
-| 4 | [04-Sumarizacion.ipynb](parcial%201/Actividad%204/04-Sumarizacion.ipynb) | Sumarización y agregación |
-| 5 | [05-tecnicas.ipynb](parcial%201/Actividad%205/05-tecnicas.ipynb) | Asimetría, curtosis y tablas cruzadas |
-| 6 | [06-Quirofano.ipynb](parcial%201/Actividad%206/06-Quirofano.ipynb) | Valores nulos en Google Play Store |
-| 7 | [07-casoPlaystore.ipynb](parcial%201/Actividad%207/07-casoPlaystore.ipynb) | Limpieza y duplicados en Play Store |
-| 8 | [08-parser.ipynb](parcial%201/Actividad%208/08-parser.ipynb) | Parseo de unidades mixtas |
-| 9 | [05-DataGeometry_1.ipynb](parcial%201/Actividad%209/05-DataGeometry_1.ipynb), [05-DataGeometry_2.ipynb](parcial%201/Actividad%209/05-DataGeometry_2.ipynb) | Escalamiento y discretización |
-| 10 | [06-DataGeometry-1.ipynb](parcial%201/Actividad%2010/06-DataGeometry-1.ipynb), [06-DataGeometry-2.ipynb](parcial%201/Actividad%2010/06-DataGeometry-2.ipynb) | Transformaciones no lineales y reducción de dimensionalidad |
+Limpieza, sumarización y geometría de datos.
 
-## Parcial 2: modelo multidimensional, data warehouses y reglas de asociación
+- [1 Entorno](parcial%201/Actividad%201/test_entorno.ipynb)
+- [2 Datos sucios](parcial%201/Actividad%202/02-DirtyWork.ipynb)
+- [3 Titanic](parcial%201/Actividad%203/03-Titanic.ipynb)
+- [4 Sumarización](parcial%201/Actividad%204/04-Sumarizacion.ipynb)
+- [5 Asimetría y curtosis](parcial%201/Actividad%205/05-tecnicas.ipynb)
+- [6 Nulos](parcial%201/Actividad%206/06-Quirofano.ipynb)
+- [7 Duplicados](parcial%201/Actividad%207/07-casoPlaystore.ipynb)
+- [8 Parser de unidades](parcial%201/Actividad%208/08-parser.ipynb)
+- [9 Escalamiento](parcial%201/Actividad%209/05-DataGeometry_2.ipynb)
+- [10 Transformaciones no lineales](parcial%201/Actividad%2010/06-DataGeometry-2.ipynb)
 
-| # | Notebook | Tema |
-|---|---|---|
-| 1 | [01-MultidimensionaModel.ipynb](parcial%202/Actividad%201/01-MultidimensionaModel.ipynb) | El modelo multidimensional |
-| 2 | [02-scouting.ipynb](parcial%202/Actividad%202/02-scouting.ipynb) | Matriz multidimensional de jugadores |
-| 4 | [Presentación (PDF)](parcial%202/Actividad%204/) | Jerarquía de operaciones |
-| 5 | [02-DataWarehouses.ipynb](parcial%202/Actividad%205/02-DataWarehouses.ipynb) | Esquema estrella y ETL en memoria |
-| 6 | [02-DataWarehouse_homework.ipynb](parcial%202/Actividad%206/02-DataWarehouse_homework.ipynb) | Data warehouse de una liga de fútbol |
-| 7 | [03-OLAP_operations_exercise.ipynb](parcial%202/Actividad%207/03-OLAP_operations_exercise.ipynb) | Operaciones OLAP con datos de Spotify |
-| 8 | [04-Feat_eng_workclass.ipynb](parcial%202/Actividad%208/04-Feat_eng_workclass.ipynb) | Feature engineering y encoding |
-| 9 | [01-Association_rules_spotify.ipynb](parcial%202/Actividad%209/01-Association_rules_spotify.ipynb) | Apriori sobre colaboraciones de artistas |
-| 10 | [14_Octubre_mineriadedatos.ipynb](parcial%202/Actividad%2010/14_Octubre_mineriadedatos.ipynb) | Motor de recomendación de una tienda de videojuegos |
-| 11 | [03-Constraints_workclass.ipynb](parcial%202/Actividad%2011/03-Constraints_workclass.ipynb) | Minería de reglas con restricciones |
+## Parcial 2
 
-## Parcial 3: análisis de grafos
+Modelo multidimensional, data warehouses, OLAP y reglas de asociación.
 
-| # | Notebook | Tema |
-|---|---|---|
-| 5 | [actividad5_grafos.ipynb](parcial%203/Actividad%205/actividad5_grafos.ipynb) | Construcción de una red de influencers |
-| 6 | [04-Muplitex_graphs.ipynb](parcial%203/Actividad%206/04-Muplitex_graphs.ipynb) | Grafos multiplex |
-| 6 | [actividad6_granja_trolls.ipynb](parcial%203/Actividad%206/actividad6_granja_trolls.ipynb) | Detección de una granja de trolls |
-| — | [Exposición (PDF)](parcial%203/exposicion%20modelo/) | Gaussian Mixture Models |
+- [1 Modelo multidimensional](parcial%202/Actividad%201/01-MultidimensionaModel.ipynb)
+- [2 Scouting](parcial%202/Actividad%202/02-scouting.ipynb)
+- [5 Esquema estrella](parcial%202/Actividad%205/02-DataWarehouses.ipynb)
+- [6 Data warehouse](parcial%202/Actividad%206/02-DataWarehouse_homework.ipynb)
+- [7 OLAP](parcial%202/Actividad%207/03-OLAP_operations_exercise.ipynb)
+- [8 Feature engineering](parcial%202/Actividad%208/04-Feat_eng_workclass.ipynb)
+- [9 Apriori](parcial%202/Actividad%209/01-Association_rules_spotify.ipynb)
+- [10 Recomendador](parcial%202/Actividad%2010/14_Octubre_mineriadedatos.ipynb)
+- [11 Reglas con restricciones](parcial%202/Actividad%2011/03-Constraints_workclass.ipynb)
 
-## Competencias
+## Parcial 3
 
-| Etapa | Notebook | Archivos de apoyo |
-|---|---|---|
-| 1 | [competencia-kaggle.ipynb](competencia/competencia-kaggle.ipynb) | `datasets/`, `submission.csv` |
-| 2 | [competencia-2.ipynb](p3_competencias/competencia2/operacion-cazadores-de-bots-etapa-2-feature-eng/competencia-2.ipynb) | `caja_negra_p2.py` |
-| 3 | [competencia-3.ipynb](p3_competencias/competencia3/competencia-3.ipynb) | `simulador_negocio_p3.py`, `submission_p3.csv`, `red_criminal.png` |
+Grafos.
 
----
+- [5 Red de influencers](parcial%203/Actividad%205/actividad5_grafos.ipynb)
+- [6 Grafos multiplex](parcial%203/Actividad%206/04-Muplitex_graphs.ipynb)
+- [6 Granja de trolls](parcial%203/Actividad%206/actividad6_granja_trolls.ipynb)
 
-## Stack tecnológico
+## Stack
 
-- **Python 3.10+**
-- **Jupyter** en VS Code
-- **Pandas** y **NumPy** para manipulación y cálculo
-- **Scikit-Learn** para escalamiento, KMeans, regresión logística y validación cruzada
-- **mlxtend** para Apriori y reglas de asociación
-- **NetworkX** para grafos y grafos multiplex
-- **Matplotlib** para visualización
+Python, Jupyter, Pandas, NumPy, Scikit-Learn, mlxtend, NetworkX, Matplotlib.
 
-## Cómo reproducir los notebooks
+## Reproducir
 
-1. Clonar el repositorio.
+```bash
+conda create -n mineria_datos python=3.10 -y
+conda activate mineria_datos
+pip install numpy pandas scikit-learn mlxtend networkx matplotlib jupyter
+```
 
-   ```bash
-   git clone <url-del-repositorio>
-   cd mineria-datos
-   ```
-
-2. Crear y activar el entorno.
-
-   ```bash
-   conda create --name mineria_datos python=3.10 -y
-   conda activate mineria_datos
-   ```
-
-3. Instalar las dependencias.
-
-   ```bash
-   pip install numpy pandas scikit-learn mlxtend networkx matplotlib jupyter
-   ```
-
-4. Abrir la carpeta en VS Code, elegir el kernel `mineria_datos` y ejecutar cada notebook de arriba hacia abajo. Cada notebook lee sus datos con rutas relativas, así que hay que abrirlo desde su propia carpeta.
+Abre cada notebook desde su carpeta y ejecútalo de arriba a abajo.
